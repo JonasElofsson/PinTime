@@ -35,7 +35,7 @@ namespace Pinball
         public Random R;
 
         //different sorting using IFPA ID
-        public bool useIFPA = true;
+        public bool useIFPA = false;
 
         public void StartNewGame()
         {
@@ -477,6 +477,27 @@ namespace Pinball
             return true;
         }
 
+        public void CheckBrokenMachines()
+        {
+            //Did a machine break down...?
+
+            if (GroupMatches == null) return;
+
+            for (int i = 0; i < GroupMatches.Count; i++)
+            {
+                if (GroupMatches[i].Winner == null && GroupMatches[i].PMachine != null)
+                {
+                    //On-going match. Does it use a now broken game?
+                    if (GroupMatches[i].PMachine.OutOfOrder == true)
+                    {
+                        //Release players to play another game
+                        GroupMatches[i].P1.isPlaying = false;
+                        GroupMatches[i].P2.isPlaying = false;
+                    }
+                }
+            }
+        }
+
         public void TraverseGame()
         {
             R = new Random();
@@ -489,6 +510,8 @@ namespace Pinball
                 P.DoubleWins = 0;
                 P.MatchesLeft = 0;
                 P.MatchesPlayed = 0;
+
+                
             }
             
             bool MatchLeft = false;
@@ -537,7 +560,7 @@ namespace Pinball
             {
                 if (M.Winner != null) M.Winner.Points++;
 
-                if(M.P1.isPlaying == false && M.P2.isPlaying == false && M.PMachine == null)
+                if (M.P1.isPlaying == false && M.P2.isPlaying == false && M.Winner == null)
                 {
                     //Set up a match between these two players
                     Machine aMachine = GetMatchMachine(M.P1, M.P2);
@@ -567,7 +590,7 @@ namespace Pinball
                 int i = 0;
                 int j = 0;
 
-                foreach(Player P in PL)
+                foreach (Player P in PL)
                 {
                     if(FinalsPlayers.Count < (j + 1))
                     {
@@ -584,6 +607,7 @@ namespace Pinball
                         j++;
                     }
                 }
+
             }
 
             if(GroupPlayDone == false && MatchLeft == false) //Done with group play!

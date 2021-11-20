@@ -71,7 +71,7 @@ namespace Pinball
             P.Tag = tbTag.Text;
             P.Points = 0;
             P.ifpaID = Convert.ToInt32(tbIFPA.Text);
-            P.ifpaRanking = Convert.ToInt32(tbIFPARank.Text);
+            //P.ifpaRanking = Convert.ToInt32(tbIFPARank.Text);
 
             int S = lbPlayers.SelectedIndex;
             if (S >= 0)

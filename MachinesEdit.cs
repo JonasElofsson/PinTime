@@ -76,8 +76,14 @@ namespace Pinball
             int S = lbMachines.SelectedIndex;
             if (S >= 0)
             {
-                Machines.RemoveAt(S);
-                Machines.Insert(S, M);
+                Machines[S].Busy = cbInUse.Checked;
+                Machines[S].OutOfOrder = cbOutOfOrder.Checked;
+                Machines[S].ShortName = tbShortName.Text;
+                Machines[S].LongName = tbLongName.Text;
+
+
+                //Machines.RemoveAt(S);
+                //Machines.Insert(S, M);
 
                 FillData();
 
