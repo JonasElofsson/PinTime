@@ -80,6 +80,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EditPlayer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditPlayer.Designer.cs">
+      <DependentUpon>EditPlayer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="EditPlayers2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditPlayers2.Designer.cs">
+      <DependentUpon>EditPlayers2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -124,6 +136,12 @@
     <Compile Include="WhoWon.Designer.cs">
       <DependentUpon>WhoWon.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="EditPlayer.resx">
+      <DependentUpon>EditPlayer.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="EditPlayers2.resx">
+      <DependentUpon>EditPlayers2.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>

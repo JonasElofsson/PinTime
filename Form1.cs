@@ -11,6 +11,7 @@ using IFPAupdate;
 using System.Timers;
 using System.Drawing;
 using System.IO;
+using Pinball;
 
 namespace Pinball
 {
@@ -49,7 +50,7 @@ namespace Pinball
                 GD.StartNewGame();
             }
 
-            PlayersEdit PE = new PlayersEdit();
+            EditPlayers2 PE = new EditPlayers2();
 
             PE.Players = GD.Players;
 
