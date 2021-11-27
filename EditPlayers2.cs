@@ -159,6 +159,7 @@ namespace PinTime
                 if(MessageBox.Show("Ok to remove " + Players[P].Name + " (" + Players[P].Tag + ")?", "Woooo...!", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     Players.RemoveAt(P);
+                    if (SB.Value > 0) SB.Value--;
                 }
             }
 
@@ -180,6 +181,30 @@ namespace PinTime
         {
             DialogResult = DialogResult.Cancel;
             this.Close();
+        }
+
+        private void bAdd_Click(object sender, EventArgs e)
+        {
+            EditPlayer EP = new EditPlayer();
+            
+            EP.ShowDialog();
+
+            if (EP.DialogResult == DialogResult.OK)
+            {
+                Player P = new Player();
+
+                P.Name = EP.tbName.Text;
+                P.Tag = EP.tbTag.Text;
+
+                int data;
+                int.TryParse(EP.tbIFPA.Text, out data);
+                P.ifpaID = data;
+                //int.TryParse(EP.tbRank.Text, out Players[P].ifpaRanking);
+
+                Players.Add(P);
+
+                gbPlayers.Invalidate();
+            }
         }
     }
 }

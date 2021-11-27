@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.gbPlayers = new System.Windows.Forms.GroupBox();
-            this.SB = new System.Windows.Forms.VScrollBar();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.SB = new System.Windows.Forms.VScrollBar();
             this.bOK = new System.Windows.Forms.Button();
             this.bCancel = new System.Windows.Forms.Button();
             this.bAdd = new System.Windows.Forms.Button();
@@ -54,23 +54,15 @@
             this.gbPlayers.Text = "Players";
             this.gbPlayers.Paint += new System.Windows.Forms.PaintEventHandler(this.groupBox1_Paint);
             // 
-            // SB
+            // label3
             // 
-            this.SB.Location = new System.Drawing.Point(265, 41);
-            this.SB.Name = "SB";
-            this.SB.Size = new System.Drawing.Size(17, 352);
-            this.SB.TabIndex = 0;
-            this.SB.ValueChanged += new System.EventHandler(this.SB_ValueChanged);
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(7, 20);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(43, 13);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "Active";
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(51, 20);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(29, 13);
+            this.label3.TabIndex = 3;
+            this.label3.Text = "Tag";
             // 
             // label2
             // 
@@ -82,15 +74,23 @@
             this.label2.TabIndex = 2;
             this.label2.Text = "Name";
             // 
-            // label3
+            // label1
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(51, 20);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 13);
-            this.label3.TabIndex = 3;
-            this.label3.Text = "Tag";
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(7, 20);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(43, 13);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Active";
+            // 
+            // SB
+            // 
+            this.SB.Location = new System.Drawing.Point(265, 41);
+            this.SB.Name = "SB";
+            this.SB.Size = new System.Drawing.Size(17, 352);
+            this.SB.TabIndex = 0;
+            this.SB.ValueChanged += new System.EventHandler(this.SB_ValueChanged);
             // 
             // bOK
             // 
@@ -120,6 +120,7 @@
             this.bAdd.TabIndex = 3;
             this.bAdd.Text = "Add";
             this.bAdd.UseVisualStyleBackColor = true;
+            this.bAdd.Click += new System.EventHandler(this.bAdd_Click);
             // 
             // label4
             // 
