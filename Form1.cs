@@ -74,7 +74,7 @@ namespace Pinball
                 GD.StartNewGame();
             }
 
-            MachinesEdit ME = new MachinesEdit();
+            MachinesEdit2 ME = new MachinesEdit2();
 
             ME.Machines = GD.Machines;
 
@@ -105,94 +105,99 @@ namespace Pinball
 
         public void GenerateImage(int X, int Y, string FileName)
         {
-            int CurrentY = Y / 20;
-            int FontSize = X / 60;
-            int YStep = FontSize ;
-
-            Bitmap BM = new Bitmap(X, Y);
-            Graphics G = Graphics.FromImage(BM);
-
-            Brush B = new SolidBrush(System.Drawing.Color.Black);
-            Font F = new Font("Arial", FontSize, FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
-            Font BF = new Font("Arial", FontSize * 3, FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
-            
-            string CompName = GD.GameFile;
-            CompName = Path.GetFileNameWithoutExtension(CompName);
-
-            SizeF CompName_size = G.MeasureString(CompName, BF);
-            int CN_size = (int)CompName_size.Width;
-
-            G.DrawString(CompName, BF, B, (X / 2) - (CN_size / 2), CurrentY);
-            CurrentY += (int)(CompName_size.Height);
-
-            G.DrawString("Current standings with " + MatchesLeft() + " matches left:", F, B, X / 25, CurrentY);
-            CurrentY += YStep;
-
-            int FinalsY = CurrentY;
-
-            int PlayerX = X * 5 / 100;
-            G.DrawString("Player", F, B, PlayerX - YStep, CurrentY);
-
-            int PointsX = X * 15 / 100;
-            G.DrawString("Points", F, B, PointsX - YStep, CurrentY);
-
-            int DWX = X * 25 / 100;
-            G.DrawString("D.Wins", F, B, DWX - YStep, CurrentY);
-
-            int IPX = X * 35 / 100;
-            G.DrawString("I.Points", F, B, IPX - YStep, CurrentY);
-
-            int PlayedX = X * 45 / 100;
-            G.DrawString("Played", F, B, PlayedX - YStep, CurrentY);
-
-            int LeftX = X * 55 / 100;
-            G.DrawString("Left", F, B, LeftX - YStep, CurrentY);
-
-            CurrentY += YStep;
-
-            int DividorX = X * 60 / 100;
-            G.DrawLine(new Pen(B), DividorX, CurrentY, DividorX, Y * 90 / 100);
-
-            for (int g = 0; g < GD.Groups; g++)
+            try
             {
-                G.DrawString("Group " + (g + 1).ToString() , F, B, X / 25, CurrentY);
+
+                int CurrentY = Y / 20;
+                int FontSize = X / 60;
+                int YStep = FontSize;
+
+                Bitmap BM = new Bitmap(X, Y);
+                Graphics G = Graphics.FromImage(BM);
+
+                Brush B = new SolidBrush(System.Drawing.Color.Black);
+                Font F = new Font("Arial", FontSize, FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel);
+                Font BF = new Font("Arial", FontSize * 3, FontStyle.Bold, System.Drawing.GraphicsUnit.Pixel);
+
+                string CompName = GD.GameFile;
+                CompName = Path.GetFileNameWithoutExtension(CompName);
+
+                SizeF CompName_size = G.MeasureString(CompName, BF);
+                int CN_size = (int)CompName_size.Width;
+
+                G.DrawString(CompName, BF, B, (X / 2) - (CN_size / 2), CurrentY);
+                CurrentY += (int)(CompName_size.Height);
+
+                G.DrawString("Current standings with " + MatchesLeft() + " matches left:", F, B, X / 25, CurrentY);
                 CurrentY += YStep;
-                List<Player> LP = GD.GetPlayerTopList(GD.GroupPlayers[g].List);
 
-                foreach (Player P in LP)
+                int FinalsY = CurrentY;
+
+                int PlayerX = X * 5 / 100;
+                G.DrawString("Player", F, B, PlayerX - YStep, CurrentY);
+
+                int PointsX = X * 15 / 100;
+                G.DrawString("Points", F, B, PointsX - YStep, CurrentY);
+
+                int DWX = X * 25 / 100;
+                G.DrawString("D.Wins", F, B, DWX - YStep, CurrentY);
+
+                int IPX = X * 35 / 100;
+                G.DrawString("I.Points", F, B, IPX - YStep, CurrentY);
+
+                int PlayedX = X * 45 / 100;
+                G.DrawString("Played", F, B, PlayedX - YStep, CurrentY);
+
+                int LeftX = X * 55 / 100;
+                G.DrawString("Left", F, B, LeftX - YStep, CurrentY);
+
+                CurrentY += YStep;
+
+                int DividorX = X * 60 / 100;
+                G.DrawLine(new Pen(B), DividorX, CurrentY, DividorX, Y * 90 / 100);
+
+                for (int g = 0; g < GD.Groups; g++)
                 {
-                    G.DrawString(P.Tag, F, B, PlayerX, CurrentY);
-                    G.DrawString(P.Points.ToString(), F, B, PointsX, CurrentY);
-                    G.DrawString(P.DoubleWins.ToString(), F, B, DWX, CurrentY);
-                    G.DrawString(P.IndividualPoints.ToString(), F, B, IPX, CurrentY);
-                    G.DrawString(P.MatchesPlayed.ToString(), F, B, PlayedX, CurrentY);
-                    G.DrawString(P.MatchesLeft.ToString(), F, B, LeftX, CurrentY);
+                    G.DrawString("Group " + (g + 1).ToString(), F, B, X / 25, CurrentY);
                     CurrentY += YStep;
-                }
-            }
+                    List<Player> LP = GD.GetPlayerTopList(GD.GroupPlayers[g].List);
 
-            int FinalsX = X * 65 / 100;
-            G.DrawString("Finals:", F, B, FinalsX - YStep, FinalsY);
-            FinalsY += YStep;
-            char c = 'A';
-            
-            foreach (GroupList GL in GD.FinalsPlayers)
-            {
-                G.DrawString(c + ":", F, B, FinalsX - YStep, FinalsY);
+                    foreach (Player P in LP)
+                    {
+                        G.DrawString(P.Tag, F, B, PlayerX, CurrentY);
+                        G.DrawString(P.Points.ToString(), F, B, PointsX, CurrentY);
+                        G.DrawString(P.DoubleWins.ToString(), F, B, DWX, CurrentY);
+                        G.DrawString(P.IndividualPoints.ToString(), F, B, IPX, CurrentY);
+                        G.DrawString(P.MatchesPlayed.ToString(), F, B, PlayedX, CurrentY);
+                        G.DrawString(P.MatchesLeft.ToString(), F, B, LeftX, CurrentY);
+                        CurrentY += YStep;
+                    }
+                }
+
+                int FinalsX = X * 65 / 100;
+                G.DrawString("Finals:", F, B, FinalsX - YStep, FinalsY);
                 FinalsY += YStep;
+                char c = 'A';
 
-                foreach (Player P in GL.List)
+                foreach (GroupList GL in GD.FinalsPlayers)
                 {
-                    G.DrawString(P.Tag + " (" + P.Points.ToString() + ")", F, B, FinalsX, FinalsY);
+                    G.DrawString(c + ":", F, B, FinalsX - YStep, FinalsY);
                     FinalsY += YStep;
+
+                    foreach (Player P in GL.List)
+                    {
+                        G.DrawString(P.Tag + " (" + P.Points.ToString() + ")", F, B, FinalsX, FinalsY);
+                        FinalsY += YStep;
+                    }
+                    c++;
                 }
-                c++;
+
+                G.Flush();
+
+                BM.Save(FileName, System.Drawing.Imaging.ImageFormat.Png);
             }
-
-            G.Flush();
-            
-            BM.Save(FileName, System.Drawing.Imaging.ImageFormat.Png);
-
+            catch
+            { }
         }
 
         public void UpdateGame()
@@ -335,6 +340,8 @@ namespace Pinball
         public int MatchesLeft()
         {
             int i = 0;
+
+            if (GD.GroupMatches == null) return 0;
 
             foreach(Match M in GD.GroupMatches)
             {

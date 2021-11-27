@@ -80,6 +80,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EditMachine.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="EditMachine.Designer.cs">
+      <DependentUpon>EditMachine.cs</DependentUpon>
+    </Compile>
     <Compile Include="EditPlayer.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -106,6 +112,12 @@
     </Compile>
     <Compile Include="MachinesEdit.designer.cs">
       <DependentUpon>MachinesEdit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MachinesEdit2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MachinesEdit2.Designer.cs">
+      <DependentUpon>MachinesEdit2.cs</DependentUpon>
     </Compile>
     <Compile Include="Match.cs" />
     <Compile Include="Player.cs" />
@@ -136,6 +148,9 @@
     <Compile Include="WhoWon.Designer.cs">
       <DependentUpon>WhoWon.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="EditMachine.resx">
+      <DependentUpon>EditMachine.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="EditPlayer.resx">
       <DependentUpon>EditPlayer.cs</DependentUpon>
     </EmbeddedResource>
@@ -147,6 +162,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MachinesEdit.resx">
       <DependentUpon>MachinesEdit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MachinesEdit2.resx">
+      <DependentUpon>MachinesEdit2.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="PlayersEdit.resx">
       <DependentUpon>PlayersEdit.cs</DependentUpon>
