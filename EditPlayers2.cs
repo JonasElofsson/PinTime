@@ -91,7 +91,7 @@ namespace PinTime
                
 
                 lTag[i].Visible = true;
-                lTag[i].Text = Players[i + SB.Value].Tag;
+                lTag[i].Text = Players[i + SB.Value].Tag.ToUpper();
                 lTag[i].Tag = i + SB.Value;
                
 
@@ -126,7 +126,7 @@ namespace PinTime
             if (EP.DialogResult == DialogResult.OK)
             {
                 Players[P].Name = EP.tbName.Text;
-                Players[P].Tag = EP.tbTag.Text;
+                Players[P].Tag = EP.tbTag.Text.ToUpper();
 
                 int data;
                 int.TryParse(EP.tbIFPA.Text, out data);
@@ -174,6 +174,10 @@ namespace PinTime
         private void bOK_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.OK;
+            for(int i = 0; i < Players.Count; i++)
+            {
+                Players[i].Tag = Players[i].Tag.ToUpper();
+            }
             this.Close();
         }
 
@@ -194,7 +198,7 @@ namespace PinTime
                 Player P = new Player();
 
                 P.Name = EP.tbName.Text;
-                P.Tag = EP.tbTag.Text;
+                P.Tag = EP.tbTag.Text.ToUpper();
 
                 int data;
                 int.TryParse(EP.tbIFPA.Text, out data);
