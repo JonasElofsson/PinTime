@@ -309,11 +309,30 @@ namespace Pinball
                 System.IO.TextWriter writer = new System.IO.StreamWriter(GameFile);
                 x.Serialize(writer, this);
                 writer.Close();
+
+                try
+                {
+
+                    string BackupFileName = "C:\\PinTime_Backups\\" + System.IO.Path.GetFileNameWithoutExtension(GameFile) + "__";
+                    BackupFileName += $@"{DateTime.Now.Ticks}.pin";
+
+                    x = new System.Xml.Serialization.XmlSerializer(this.GetType());
+                    writer = new System.IO.StreamWriter(BackupFileName);
+                    x.Serialize(writer, this);
+                    writer.Close();
+                }
+                catch
+                {
+                    MessageBox.Show("Could not write backup file. Please create C:\\PinTime_Backups.");
+                }
+
             }
             else
             {
                 MessageBox.Show("Could not save file with no file name!");
             }
+
+            
         }
 
         public GameData LoadCurrentGame()
