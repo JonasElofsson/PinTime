@@ -61,13 +61,15 @@ namespace Pinball
                 RePlayMatches = new List<RePlayMatch>();
                 FinalsPlayers = new List<GroupList>();
 
+                //Create one list for each group
+
                 for (int i = 0; i < Groups; i++)
                 {
                     GroupList GL = new GroupList();
                     GL.List = new List<Player>();
                     GroupPlayers.Add(GL);
                 }
-                List<Player> APlayers = new List<Player>();
+                List<Player> APlayers = new List<Player>(); //Active players
 
                 if (Players == null) return;
 
@@ -169,12 +171,58 @@ namespace Pinball
 
                 }
                 else
-                { 
-                    while (PCount < ActivePlayers())
+                {
+                    if (SNG.rbRandom.Checked == true)
                     {
-                        GroupPlayers[GCount].List.Add(Scrambled[PCount]);
-                        PCount++;
-                        GCount = (GCount + 1) % Groups;
+                        while (PCount < ActivePlayers())
+                        {
+                            GroupPlayers[GCount].List.Add(Scrambled[PCount]);
+                            PCount++;
+                            GCount = (GCount + 1) % Groups;
+                        }
+                    }
+                    else if(SNG.rbRank.Checked == true)
+                    {
+                        int way = 1; //Direction
+                        int cg = 0; //Current group
+
+                        while (Scrambled.Count > 0)
+                        {
+                            int lowest = 0;
+                            int rank = 1000000;
+
+                            for (int i = 0; i < Scrambled.Count; i++)
+                            {
+                                int myRank = 0;
+                                if (Scrambled[i].ifpaRanking == null)
+                                    myRank = 1000000;
+                                else if (Scrambled[i].ifpaRanking == 0)
+                                    myRank = 1000000;
+                                else myRank = (int)Scrambled[i].ifpaRanking;
+
+
+                                if (myRank < rank)
+                                {
+                                    rank = (int)(Scrambled[i].ifpaRanking);
+                                    lowest = i;
+                                }
+                            }
+
+                            GroupPlayers[cg].List.Add(Scrambled[lowest]);
+                            Scrambled.RemoveAt(lowest);
+
+                            cg += way;
+                            if (cg == -1)
+                            {
+                                way = -way;
+                                cg = 0;
+                            }
+                            if (cg == Groups)
+                            {
+                                way = -way;
+                                cg--;
+                            }
+                        }
                     }
                 }
 

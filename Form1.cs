@@ -109,7 +109,9 @@ namespace Pinball
             {
 
                 int CurrentY = Y / 20;
-                int FontSize = X / 60;
+                int FontSize = X / 35;
+                int FontSize2 = Y / 45;
+                if (FontSize2 < FontSize) FontSize = FontSize2;
                 int YStep = FontSize;
 
                 Bitmap BM = new Bitmap(X, Y);
@@ -209,8 +211,8 @@ namespace Pinball
             GD.SaveCurrentGame();
             //Add all match lines
 
-            GenerateImage(1024, 768, "1024x768.PNG");
-            GenerateImage(2000, 1600, "2000x1600.PNG");
+            GenerateImage(1920, 1080, "c:\\MiniWeb\\htdocs\\1920x1080.PNG");
+            GenerateImage(1080, 1920, "c:\\MiniWeb\\htdocs\\1080x1920.PNG");
 
             lbMatches.Items.Clear();
             lbPlayedMatches.Items.Clear();
@@ -567,7 +569,7 @@ namespace Pinball
             {
                 if (P.ifpaID > 0)
                 {
-                    pRank = IFPArequest.GetIFPArank(P);
+                    //pRank = IFPArequest.GetIFPArank(P);
                     if (pRank != null) //GetRank returns null if error. A bir crude but hey ;-)
                     {
                         GD.Players[pindex].ifpaRanking = pRank;

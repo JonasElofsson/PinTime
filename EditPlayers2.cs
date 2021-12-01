@@ -131,7 +131,9 @@ namespace PinTime
                 int data;
                 int.TryParse(EP.tbIFPA.Text, out data);
                 Players[P].ifpaID = data;
-                //int.TryParse(EP.tbRank.Text, out Players[P].ifpaRanking);
+                int Rank = 0;
+                int.TryParse(EP.tbRank.Text, out Rank);
+                Players[P].ifpaRanking = Rank;
 
                 gbPlayers.Invalidate();
             }
@@ -203,7 +205,9 @@ namespace PinTime
                 int data;
                 int.TryParse(EP.tbIFPA.Text, out data);
                 P.ifpaID = data;
-                //int.TryParse(EP.tbRank.Text, out Players[P].ifpaRanking);
+                int Rank;
+                int.TryParse(EP.tbRank.Text, out Rank);
+                P.ifpaRanking = (int?)Rank;
 
                 Players.Add(P);
 
