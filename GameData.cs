@@ -20,6 +20,7 @@ namespace Pinball
         public List<Machine> Machines;
 
         public int Groups;
+        public int MatchesPP;
         public List<GroupList> GroupPlayers;
         
         public string GameFile;
@@ -49,6 +50,7 @@ namespace Pinball
             if (SNG.DialogResult == DialogResult.OK)
             {
                 Groups = (int)(SNG.nudGroups.Value);
+                MatchesPP = (int)(SNG.nudMP.Value);
 
                 // Ok, start setting a new game up...
 
@@ -232,20 +234,32 @@ namespace Pinball
 
                 foreach(GroupList L in GroupPlayers)
                 {
-                    foreach(Player P in L.List)
+                    for (int i = 0; i < MatchesPP; i++)
                     {
-                        P.isPlaying = false;
-                        foreach(Player P2 in L.List)
+                        for(int P1 = 0; P1 < L.List.Count(); P1++)
+                        //foreach (Player P in L.List)
                         {
-                            if(P != P2)
+                            Player P = L.List[P1];
+                            P.isPlaying = false;
+                            for(int P2 = P1; P2 < L.List.Count(); P2++)
+                            //foreach (Player P2 in L.List)
                             {
-                                Match M = new Match();
-                                M.P1 = P;
-                                M.P2 = P2;
-                                M.PMachine = null;
-                                M.Winner = null;
+                                Player PP = L.List[P2];
+                                if (P != PP)
+                                {
+                                    Match M = new Match();
+                                    M.P1 = P;
+                                    M.P2 = PP;
+                                    if(((i + P1 + P2) & 0x01)  == 0x01)
+                                    {
+                                        M.P1 = PP;
+                                        M.P2 = P;
+                                    }
+                                    M.PMachine = null;
+                                    M.Winner = null;
 
-                                GroupMatches.Add(M);
+                                    GroupMatches.Add(M);
+                                }
                             }
                         }
                     }

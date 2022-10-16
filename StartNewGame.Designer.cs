@@ -36,7 +36,10 @@
             this.rbRandom = new System.Windows.Forms.RadioButton();
             this.rbRank = new System.Windows.Forms.RadioButton();
             this.rbIFPA = new System.Windows.Forms.RadioButton();
+            this.nudMP = new System.Windows.Forms.NumericUpDown();
+            this.label2 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.nudGroups)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudMP)).BeginInit();
             this.SuspendLayout();
             // 
             // lNrOfPlayers
@@ -52,7 +55,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(13, 40);
+            this.label1.Location = new System.Drawing.Point(13, 42);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(94, 13);
             this.label1.TabIndex = 1;
@@ -127,11 +130,39 @@
             this.rbIFPA.Text = "IFPA";
             this.rbIFPA.UseVisualStyleBackColor = true;
             // 
+            // nudMP
+            // 
+            this.nudMP.Location = new System.Drawing.Point(114, 71);
+            this.nudMP.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.nudMP.Name = "nudMP";
+            this.nudMP.Size = new System.Drawing.Size(45, 20);
+            this.nudMP.TabIndex = 9;
+            this.nudMP.Value = new decimal(new int[] {
+            2,
+            0,
+            0,
+            0});
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(32, 73);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(73, 13);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Matches/pair:";
+            // 
             // StartNewGame
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(301, 143);
+            this.Controls.Add(this.nudMP);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.rbIFPA);
             this.Controls.Add(this.rbRank);
             this.Controls.Add(this.rbRandom);
@@ -143,6 +174,7 @@
             this.Name = "StartNewGame";
             this.Text = "Start new game";
             ((System.ComponentModel.ISupportInitialize)(this.nudGroups)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudMP)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -158,5 +190,7 @@
         public System.Windows.Forms.RadioButton rbRank;
         public System.Windows.Forms.RadioButton rbIFPA;
         public System.Windows.Forms.RadioButton rbRandom;
+        public System.Windows.Forms.NumericUpDown nudMP;
+        private System.Windows.Forms.Label label2;
     }
 }
