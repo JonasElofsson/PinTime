@@ -569,7 +569,7 @@ namespace Pinball
             {
                 if (P.ifpaID > 0)
                 {
-                    //pRank = IFPArequest.GetIFPArank(P);
+                    pRank = IFPArequest.GetIFPArank(P).ifpaRanking;
                     if (pRank != null) //GetRank returns null if error. A bir crude but hey ;-)
                     {
                         GD.Players[pindex].ifpaRanking = pRank;

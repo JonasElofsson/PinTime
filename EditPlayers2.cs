@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Pinball;
+using IFPAupdate;
 
 namespace PinTime
 {
@@ -18,6 +19,7 @@ namespace PinTime
         List<CheckBox> CBoxes = new List<CheckBox>();
         List<Label> lName = new List<Label>();
         List<Label> lTag = new List<Label>();
+        List<Label> lRank = new List<Label>();
 
         public EditPlayers2()
         {
@@ -57,6 +59,19 @@ namespace PinTime
 
                 lName.Add(L);
 
+
+                L = new Label();
+                L.Visible = true;
+                L.Text = "Rank";
+                L.Parent = gbPlayers;
+                L.Top = 38 + (i * 23);
+                L.Left = 250;
+                L.BringToFront();
+                L.DoubleClick += NameOrTagDoubleClicked;
+                L.MouseClick += Player_RightClicked;
+
+                lRank.Add(L);
+
             }
         }
 
@@ -88,25 +103,27 @@ namespace PinTime
                 CBoxes[i].Visible = true;
                 CBoxes[i].Checked = Players[i + SB.Value].Active;
                 CBoxes[i].Tag = i + SB.Value;
-               
 
                 lTag[i].Visible = true;
                 lTag[i].Text = Players[i + SB.Value].Tag.ToUpper();
                 lTag[i].Tag = i + SB.Value;
-               
-
 
                 lName[i].Visible = true;
                 lName[i].Text = Players[i + SB.Value].Name;
                 lName[i].Tag = i + SB.Value;
-                
+
+                lRank[i].Visible = true;
+                lRank[i].Text = Players[i + SB.Value].ifpaRanking.ToString();
+                lRank[i].Tag = i + SB.Value;
+
             }
 
             for (int i = NoOfRows; i < 15; i++)
             {
                 CBoxes[i].Visible = false;
                 lTag[i].Visible = false;
-                lName[i].Visible = false;                
+                lName[i].Visible = false;
+                lRank[i].Visible = false;
             }
 
         }
@@ -158,7 +175,7 @@ namespace PinTime
 
             if (((MouseEventArgs)e).Button == MouseButtons.Right)
             {
-                if(MessageBox.Show("Ok to remove " + Players[P].Name + " (" + Players[P].Tag + ")?", "Woooo...!", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show("Ok to remove " + Players[P].Name + " (" + Players[P].Tag + ")?", "Woooo...!", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     Players.RemoveAt(P);
                     if (SB.Value > 0) SB.Value--;
@@ -176,7 +193,7 @@ namespace PinTime
         private void bOK_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.OK;
-            for(int i = 0; i < Players.Count; i++)
+            for (int i = 0; i < Players.Count; i++)
             {
                 Players[i].Tag = Players[i].Tag.ToUpper();
             }
@@ -192,7 +209,7 @@ namespace PinTime
         private void bAdd_Click(object sender, EventArgs e)
         {
             EditPlayer EP = new EditPlayer();
-            
+
             EP.ShowDialog();
 
             if (EP.DialogResult == DialogResult.OK)
@@ -211,6 +228,59 @@ namespace PinTime
 
                 Players.Add(P);
 
+                gbPlayers.Invalidate();
+            }
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            int pindex = 0;
+            int? pRank = null;
+
+            int updatedPlayers = 0;
+            int noIFPAidPlayers = 0;
+            int numPlayers = Players.Count;
+
+            foreach (Player P in Players)
+            {
+                if (P.Active == true)
+                {
+                    if (P.ifpaID > 0)
+                    {
+                        pRank = IFPArequest.GetIFPArank(P).ifpaRanking;
+                        if (pRank != null) //GetRank returns null if error. A bir crude but hey ;-)
+                        {
+                            Players[pindex].ifpaRanking = pRank;
+                            updatedPlayers++;
+                        }
+
+
+                    }
+                    else if (P.ifpaID == 0)
+                    {
+                        Players[pindex].ifpaRanking = 50000;
+                        noIFPAidPlayers++;
+                    }
+                }
+
+                pindex++;
+
+            }
+            pindex = 0;
+            MessageBox.Show(updatedPlayers + " players updated. " + noIFPAidPlayers + " was not updated.", "Toodeloo" );
+            gbPlayers.Invalidate();
+        }
+
+        private void bDeactivate_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = MessageBox.Show("Are you really sure? This can destroy a running game!", "Reality check", MessageBoxButtons.YesNo);
+
+            if (dialogResult == DialogResult.Yes)
+            {
+                foreach (Player P in Players)
+                {
+                    P.Active = false;
+                }
                 gbPlayers.Invalidate();
             }
         }

@@ -38,6 +38,7 @@
             this.tbRank = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
+            this.bGetData = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // tbName
@@ -124,11 +125,22 @@
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
+            // bGetData
+            // 
+            this.bGetData.Location = new System.Drawing.Point(204, 75);
+            this.bGetData.Name = "bGetData";
+            this.bGetData.Size = new System.Drawing.Size(132, 27);
+            this.bGetData.TabIndex = 10;
+            this.bGetData.Text = "Get data from IFPA ID";
+            this.bGetData.UseVisualStyleBackColor = true;
+            this.bGetData.Click += new System.EventHandler(this.bGetData_Click);
+            // 
             // EditPlayer
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(361, 169);
+            this.Controls.Add(this.bGetData);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label4);
@@ -157,5 +169,6 @@
         public System.Windows.Forms.TextBox tbTag;
         public System.Windows.Forms.TextBox tbIFPA;
         public System.Windows.Forms.TextBox tbRank;
+        private System.Windows.Forms.Button bGetData;
     }
 }

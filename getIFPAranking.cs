@@ -11,8 +11,10 @@ namespace IFPAupdate
 {
     public class IFPArequest
     {
-        public static int? GetIFPArank(Player P)
+        public static Player GetIFPArank(Player P)
         {
+            Player NP = new Player();
+
             WebResponse response = null;
 
             int playerID;
@@ -47,9 +49,8 @@ namespace IFPAupdate
 
                 dynamic stuff = JObject.Parse(responseFromServer);
 
-                //string firstName = stuff.player.first_name;
-                //string lastName = stuff.player.last_name;
-
+                NP.Name = stuff.player.first_name + " " + stuff.player.last_name;
+                
                 int? playerRanking = stuff.player_stats.current_wppr_rank;
                 if (playerRanking == null)
                 {
@@ -57,9 +58,12 @@ namespace IFPAupdate
                     //Console.ReadKey();
                     playerRanking = 50000;
                 }
-                return Convert.ToInt32(playerRanking);
-                
 
+                NP.ifpaRanking = playerRanking;
+                NP.ifpaID = P.ifpaID;
+
+                return NP;
+                
             }
             catch
             {

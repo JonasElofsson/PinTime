@@ -35,7 +35,6 @@
             this.loadGameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.playersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editPlayersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.updateIFPAToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.machinesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.editMachinesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.gameToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -68,8 +67,7 @@
             this.gameToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(8, 2, 0, 2);
-            this.menuStrip1.Size = new System.Drawing.Size(1262, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(946, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             this.menuStrip1.MenuActivate += new System.EventHandler(this.menuStrip1_MenuActivate);
@@ -82,13 +80,13 @@
             this.loadGameToolStripMenuItem});
             this.fileToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.fileToolStripMenuItem.Name = "fileToolStripMenuItem";
-            this.fileToolStripMenuItem.Size = new System.Drawing.Size(44, 24);
+            this.fileToolStripMenuItem.Size = new System.Drawing.Size(37, 20);
             this.fileToolStripMenuItem.Text = "File";
             // 
             // newGameToolStripMenuItem
             // 
             this.newGameToolStripMenuItem.Name = "newGameToolStripMenuItem";
-            this.newGameToolStripMenuItem.Size = new System.Drawing.Size(159, 26);
+            this.newGameToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
             this.newGameToolStripMenuItem.Text = "New game";
             this.newGameToolStripMenuItem.Click += new System.EventHandler(this.newGameToolStripMenuItem_Click);
             this.newGameToolStripMenuItem.MouseEnter += new System.EventHandler(this.newGameToolStripMenuItem_MouseEnter);
@@ -97,7 +95,7 @@
             // loadGameToolStripMenuItem
             // 
             this.loadGameToolStripMenuItem.Name = "loadGameToolStripMenuItem";
-            this.loadGameToolStripMenuItem.Size = new System.Drawing.Size(159, 26);
+            this.loadGameToolStripMenuItem.Size = new System.Drawing.Size(133, 22);
             this.loadGameToolStripMenuItem.Text = "Load game";
             this.loadGameToolStripMenuItem.Click += new System.EventHandler(this.loadGameToolStripMenuItem_Click);
             this.loadGameToolStripMenuItem.MouseEnter += new System.EventHandler(this.loadGameToolStripMenuItem_MouseEnter);
@@ -106,28 +104,20 @@
             // playersToolStripMenuItem
             // 
             this.playersToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.editPlayersToolStripMenuItem,
-            this.updateIFPAToolStripMenuItem});
+            this.editPlayersToolStripMenuItem});
             this.playersToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.playersToolStripMenuItem.Name = "playersToolStripMenuItem";
-            this.playersToolStripMenuItem.Size = new System.Drawing.Size(67, 24);
+            this.playersToolStripMenuItem.Size = new System.Drawing.Size(56, 20);
             this.playersToolStripMenuItem.Text = "Players";
             // 
             // editPlayersToolStripMenuItem
             // 
             this.editPlayersToolStripMenuItem.Name = "editPlayersToolStripMenuItem";
-            this.editPlayersToolStripMenuItem.Size = new System.Drawing.Size(161, 26);
+            this.editPlayersToolStripMenuItem.Size = new System.Drawing.Size(152, 22);
             this.editPlayersToolStripMenuItem.Text = "Edit players";
             this.editPlayersToolStripMenuItem.Click += new System.EventHandler(this.editPlayersToolStripMenuItem_Click);
             this.editPlayersToolStripMenuItem.MouseEnter += new System.EventHandler(this.editPlayersToolStripMenuItem_MouseEnter);
             this.editPlayersToolStripMenuItem.MouseLeave += new System.EventHandler(this.editPlayersToolStripMenuItem_MouseLeave);
-            // 
-            // updateIFPAToolStripMenuItem
-            // 
-            this.updateIFPAToolStripMenuItem.Name = "updateIFPAToolStripMenuItem";
-            this.updateIFPAToolStripMenuItem.Size = new System.Drawing.Size(161, 26);
-            this.updateIFPAToolStripMenuItem.Text = "UpdateIFPA";
-            this.updateIFPAToolStripMenuItem.Click += new System.EventHandler(this.updateIFPAToolStripMenuItem_Click);
             // 
             // machinesToolStripMenuItem
             // 
@@ -135,13 +125,13 @@
             this.editMachinesToolStripMenuItem});
             this.machinesToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.machinesToolStripMenuItem.Name = "machinesToolStripMenuItem";
-            this.machinesToolStripMenuItem.Size = new System.Drawing.Size(83, 24);
+            this.machinesToolStripMenuItem.Size = new System.Drawing.Size(70, 20);
             this.machinesToolStripMenuItem.Text = "Machines";
             // 
             // editMachinesToolStripMenuItem
             // 
             this.editMachinesToolStripMenuItem.Name = "editMachinesToolStripMenuItem";
-            this.editMachinesToolStripMenuItem.Size = new System.Drawing.Size(176, 26);
+            this.editMachinesToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
             this.editMachinesToolStripMenuItem.Text = "Edit machines";
             this.editMachinesToolStripMenuItem.Click += new System.EventHandler(this.editMachinesToolStripMenuItem_Click);
             this.editMachinesToolStripMenuItem.MouseEnter += new System.EventHandler(this.editMachinesToolStripMenuItem_MouseEnter);
@@ -153,13 +143,13 @@
             this.recalculateReplaysAndFinalsToolStripMenuItem});
             this.gameToolStripMenuItem.ForeColor = System.Drawing.Color.White;
             this.gameToolStripMenuItem.Name = "gameToolStripMenuItem";
-            this.gameToolStripMenuItem.Size = new System.Drawing.Size(60, 24);
+            this.gameToolStripMenuItem.Size = new System.Drawing.Size(50, 20);
             this.gameToolStripMenuItem.Text = "Game";
             // 
             // recalculateReplaysAndFinalsToolStripMenuItem
             // 
             this.recalculateReplaysAndFinalsToolStripMenuItem.Name = "recalculateReplaysAndFinalsToolStripMenuItem";
-            this.recalculateReplaysAndFinalsToolStripMenuItem.Size = new System.Drawing.Size(285, 26);
+            this.recalculateReplaysAndFinalsToolStripMenuItem.Size = new System.Drawing.Size(233, 22);
             this.recalculateReplaysAndFinalsToolStripMenuItem.Text = "Re-calculate replays and finals";
             this.recalculateReplaysAndFinalsToolStripMenuItem.Click += new System.EventHandler(this.recalculateReplaysAndFinalsToolStripMenuItem_Click);
             this.recalculateReplaysAndFinalsToolStripMenuItem.MouseEnter += new System.EventHandler(this.recalculateReplaysAndFinalsToolStripMenuItem_MouseEnter);
@@ -170,11 +160,10 @@
             this.lbMatches.BackColor = System.Drawing.SystemColors.ControlLight;
             this.lbMatches.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbMatches.FormattingEnabled = true;
-            this.lbMatches.ItemHeight = 20;
-            this.lbMatches.Location = new System.Drawing.Point(20, 103);
-            this.lbMatches.Margin = new System.Windows.Forms.Padding(4);
+            this.lbMatches.ItemHeight = 17;
+            this.lbMatches.Location = new System.Drawing.Point(15, 84);
             this.lbMatches.Name = "lbMatches";
-            this.lbMatches.Size = new System.Drawing.Size(285, 564);
+            this.lbMatches.Size = new System.Drawing.Size(215, 446);
             this.lbMatches.TabIndex = 1;
             this.lbMatches.MouseClick += new System.Windows.Forms.MouseEventHandler(this.lbMatches_MouseClick);
             this.lbMatches.SelectedIndexChanged += new System.EventHandler(this.lbMatches_SelectedIndexChanged);
@@ -188,10 +177,9 @@
             this.lVS.BackColor = System.Drawing.Color.Transparent;
             this.lVS.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lVS.ForeColor = System.Drawing.SystemColors.Control;
-            this.lVS.Location = new System.Drawing.Point(17, 28);
-            this.lVS.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lVS.Location = new System.Drawing.Point(13, 23);
             this.lVS.Name = "lVS";
-            this.lVS.Size = new System.Drawing.Size(0, 25);
+            this.lVS.Size = new System.Drawing.Size(0, 20);
             this.lVS.TabIndex = 2;
             // 
             // lGame
@@ -200,10 +188,9 @@
             this.lGame.BackColor = System.Drawing.Color.Transparent;
             this.lGame.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lGame.ForeColor = System.Drawing.SystemColors.Control;
-            this.lGame.Location = new System.Drawing.Point(17, 58);
-            this.lGame.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lGame.Location = new System.Drawing.Point(13, 47);
             this.lGame.Name = "lGame";
-            this.lGame.Size = new System.Drawing.Size(0, 25);
+            this.lGame.Size = new System.Drawing.Size(0, 20);
             this.lGame.TabIndex = 3;
             // 
             // lMatchesLeft
@@ -211,10 +198,9 @@
             this.lMatchesLeft.AutoSize = true;
             this.lMatchesLeft.BackColor = System.Drawing.Color.Transparent;
             this.lMatchesLeft.ForeColor = System.Drawing.SystemColors.Control;
-            this.lMatchesLeft.Location = new System.Drawing.Point(976, 36);
-            this.lMatchesLeft.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lMatchesLeft.Location = new System.Drawing.Point(732, 29);
             this.lMatchesLeft.Name = "lMatchesLeft";
-            this.lMatchesLeft.Size = new System.Drawing.Size(0, 17);
+            this.lMatchesLeft.Size = new System.Drawing.Size(0, 13);
             this.lMatchesLeft.TabIndex = 5;
             // 
             // lbPlayedMatches
@@ -222,11 +208,10 @@
             this.lbPlayedMatches.BackColor = System.Drawing.SystemColors.ControlLight;
             this.lbPlayedMatches.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbPlayedMatches.FormattingEnabled = true;
-            this.lbPlayedMatches.ItemHeight = 20;
-            this.lbPlayedMatches.Location = new System.Drawing.Point(313, 104);
-            this.lbPlayedMatches.Margin = new System.Windows.Forms.Padding(4);
+            this.lbPlayedMatches.ItemHeight = 17;
+            this.lbPlayedMatches.Location = new System.Drawing.Point(235, 84);
             this.lbPlayedMatches.Name = "lbPlayedMatches";
-            this.lbPlayedMatches.Size = new System.Drawing.Size(261, 564);
+            this.lbPlayedMatches.Size = new System.Drawing.Size(197, 446);
             this.lbPlayedMatches.TabIndex = 6;
             this.lbPlayedMatches.SelectedIndexChanged += new System.EventHandler(this.lbPlayedMatches_SelectedIndexChanged);
             this.lbPlayedMatches.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lbPlayedMatches_MouseDoubleClick);
@@ -236,10 +221,9 @@
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.ForeColor = System.Drawing.SystemColors.Control;
-            this.label1.Location = new System.Drawing.Point(313, 85);
-            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Location = new System.Drawing.Point(235, 69);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(112, 17);
+            this.label1.Size = new System.Drawing.Size(85, 13);
             this.label1.TabIndex = 7;
             this.label1.Text = "Played matches:";
             // 
@@ -248,11 +232,10 @@
             this.lbPlayerGroupScore.BackColor = System.Drawing.SystemColors.ControlLight;
             this.lbPlayerGroupScore.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbPlayerGroupScore.FormattingEnabled = true;
-            this.lbPlayerGroupScore.ItemHeight = 20;
-            this.lbPlayerGroupScore.Location = new System.Drawing.Point(783, 103);
-            this.lbPlayerGroupScore.Margin = new System.Windows.Forms.Padding(4);
+            this.lbPlayerGroupScore.ItemHeight = 17;
+            this.lbPlayerGroupScore.Location = new System.Drawing.Point(587, 84);
             this.lbPlayerGroupScore.Name = "lbPlayerGroupScore";
-            this.lbPlayerGroupScore.Size = new System.Drawing.Size(315, 564);
+            this.lbPlayerGroupScore.Size = new System.Drawing.Size(237, 446);
             this.lbPlayerGroupScore.TabIndex = 8;
             // 
             // label2
@@ -261,10 +244,9 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.SystemColors.Control;
-            this.label2.Location = new System.Drawing.Point(779, 84);
-            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Location = new System.Drawing.Point(584, 68);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(132, 17);
+            this.label2.Size = new System.Drawing.Size(98, 13);
             this.label2.TabIndex = 9;
             this.label2.Text = "Player group score:";
             // 
@@ -273,11 +255,10 @@
             this.lbFinals.BackColor = System.Drawing.SystemColors.ControlLight;
             this.lbFinals.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbFinals.FormattingEnabled = true;
-            this.lbFinals.ItemHeight = 20;
-            this.lbFinals.Location = new System.Drawing.Point(1106, 104);
-            this.lbFinals.Margin = new System.Windows.Forms.Padding(4);
+            this.lbFinals.ItemHeight = 17;
+            this.lbFinals.Location = new System.Drawing.Point(830, 84);
             this.lbFinals.Name = "lbFinals";
-            this.lbFinals.Size = new System.Drawing.Size(144, 564);
+            this.lbFinals.Size = new System.Drawing.Size(109, 446);
             this.lbFinals.TabIndex = 10;
             this.lbFinals.SelectedIndexChanged += new System.EventHandler(this.lbFinals_SelectedIndexChanged);
             // 
@@ -286,10 +267,9 @@
             this.label3.AutoSize = true;
             this.label3.BackColor = System.Drawing.Color.Transparent;
             this.label3.ForeColor = System.Drawing.SystemColors.Control;
-            this.label3.Location = new System.Drawing.Point(1108, 85);
-            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label3.Location = new System.Drawing.Point(831, 69);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(49, 17);
+            this.label3.Size = new System.Drawing.Size(37, 13);
             this.label3.TabIndex = 11;
             this.label3.Text = "Finals:";
             // 
@@ -298,11 +278,9 @@
             this.lbRePlay.BackColor = System.Drawing.SystemColors.ControlLight;
             this.lbRePlay.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbRePlay.FormattingEnabled = true;
-            this.lbRePlay.ItemHeight = 16;
-            this.lbRePlay.Location = new System.Drawing.Point(582, 104);
-            this.lbRePlay.Margin = new System.Windows.Forms.Padding(4);
+            this.lbRePlay.Location = new System.Drawing.Point(436, 84);
             this.lbRePlay.Name = "lbRePlay";
-            this.lbRePlay.Size = new System.Drawing.Size(193, 548);
+            this.lbRePlay.Size = new System.Drawing.Size(146, 446);
             this.lbRePlay.TabIndex = 12;
             this.lbRePlay.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.lbRePlay_MouseDoubleClick);
             // 
@@ -311,10 +289,9 @@
             this.label4.AutoSize = true;
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.ForeColor = System.Drawing.SystemColors.Control;
-            this.label4.Location = new System.Drawing.Point(575, 84);
-            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label4.Location = new System.Drawing.Point(431, 68);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(62, 17);
+            this.label4.Size = new System.Drawing.Size(47, 13);
             this.label4.TabIndex = 13;
             this.label4.Text = "Re-Play:";
             // 
@@ -323,9 +300,10 @@
             this.label5.AutoSize = true;
             this.label5.BackColor = System.Drawing.Color.Transparent;
             this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(1203, 653);
+            this.label5.Location = new System.Drawing.Point(902, 531);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(54, 17);
+            this.label5.Size = new System.Drawing.Size(41, 13);
             this.label5.TabIndex = 14;
             this.label5.Text = "Ver 0.9";
             // 
@@ -334,21 +312,20 @@
             this.IFPAdate.AutoSize = true;
             this.IFPAdate.BackColor = System.Drawing.Color.Transparent;
             this.IFPAdate.ForeColor = System.Drawing.SystemColors.Control;
-            this.IFPAdate.Location = new System.Drawing.Point(1014, 11);
-            this.IFPAdate.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.IFPAdate.Location = new System.Drawing.Point(760, 9);
             this.IFPAdate.Name = "IFPAdate";
-            this.IFPAdate.Size = new System.Drawing.Size(63, 17);
+            this.IFPAdate.Size = new System.Drawing.Size(49, 13);
             this.IFPAdate.TabIndex = 15;
             this.IFPAdate.Text = "No sync.";
             this.IFPAdate.TextAlign = System.Drawing.ContentAlignment.TopRight;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Desktop;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
-            this.ClientSize = new System.Drawing.Size(1262, 673);
+            this.ClientSize = new System.Drawing.Size(946, 547);
             this.Controls.Add(this.IFPAdate);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.label4);
@@ -364,7 +341,6 @@
             this.Controls.Add(this.lbPlayerGroupScore);
             this.Controls.Add(this.lbPlayedMatches);
             this.Controls.Add(this.lbMatches);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Form1";
             this.Text = "PinballTime";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -400,7 +376,6 @@
         private System.Windows.Forms.ToolStripMenuItem gameToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem recalculateReplaysAndFinalsToolStripMenuItem;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.ToolStripMenuItem updateIFPAToolStripMenuItem;
         private System.Windows.Forms.Label IFPAdate;
     }
 }
